@@ -3,8 +3,12 @@
   "name": "holistic-alva-embody-her",
   "builds": [
     {
-      "src": "index.html",
+      "src": "*.html",
       "use": "@vercel/static"
+    },
+    {
+      "src": "api/**/*.js",
+      "use": "@vercel/node"
     },
     {
       "src": "public/**",
@@ -13,11 +17,32 @@
   ],
   "routes": [
     {
+      "src": "/api/(.*)",
+      "dest": "/api/$1"
+    },
+    {
+      "src": "/book",
+      "dest": "/book.html"
+    },
+    {
+      "src": "/book.html",
+      "dest": "/book.html"
+    },
+    {
       "src": "/(.*)",
       "dest": "/index.html"
     }
   ],
   "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [
@@ -28,7 +53,7 @@
       ]
     },
     {
-      "source": "/index.html",
+      "source": "/*.html",
       "headers": [
         {
           "key": "Cache-Control",

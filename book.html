@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>holistic alva — Erstgespräch buchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4EEE3;
+    --paper-warm:#FBF7EF;
+    --sand:#E7DBC8;
+    --sand-deep:#DECDB4;
+    --taupe:#6E5E4C;
+    --ink:#463D31;
+    --ink-soft:#5C5345;
+    --sage:#909B82;
+    --sage-deep:#75805F;
+    --gold:#B7995F;
+    --line:rgba(70,61,49,.16);
+    --shadow:0 24px 60px -32px rgba(70,61,49,.45);
+    --disp:"Fraunces",Georgia,serif;
+    --body:"Jost",-apple-system,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--body);
+    background:var(--paper);
+    color:var(--ink-soft);
+    font-weight:300;
+    line-height:1.75;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+  /* language toggle visibility */
+  .lang-de .en{display:none}
+  .lang-en .de{display:none}
+  .en,.de{display:contents}
+  span.en,span.de{display:inline}
+  .lang-de span.en{display:none}
+  .lang-en span.de{display:none}
+
+  img{display:block;max-width:100%}
+  h1,h2,h3,h4{font-family:var(--disp);font-weight:300;color:var(--ink);line-height:1.12;letter-spacing:-.01em}
+  .serif-italic{font-style:italic}
+  .eyebrow{
+    font-family:var(--body);font-weight:400;font-size:.72rem;
+    text-transform:uppercase;letter-spacing:.32em;color:var(--sage-deep);
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 40px}
+  .center{text-align:center}
+
+  /* header */
+  header{
+    padding:24px 40px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid var(--line);
+  }
+  .logo{font-family:var(--disp);font-size:1.45rem;letter-spacing:.04em;color:var(--ink);font-weight:400;text-decoration:none}
+  .logo span{font-style:italic;color:var(--taupe)}
+  .nav-right{display:flex;align-items:center;gap:24px}
+  .langtoggle{display:flex;align-items:center;gap:2px;font-size:.78rem;letter-spacing:.1em;border:1px solid var(--line);border-radius:30px;overflow:hidden}
+  .langtoggle button{background:none;border:none;font-family:var(--body);font-size:.74rem;letter-spacing:.12em;padding:6px 13px;cursor:pointer;color:var(--ink-soft);transition:.3s}
+  .langtoggle button.active{background:var(--taupe);color:var(--paper-warm)}
+  .back-link{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;font-weight:400;transition:.3s}
+  .back-link:hover{color:var(--gold)}
+
+  /* main content */
+  main{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:60px 20px;
+  }
+  .form-container{
+    width:100%;
+    max-width:620px;
+  }
+  .form-header{
+    text-align:center;
+    margin-bottom:50px;
+  }
+  .form-header .eyebrow{margin-bottom:18px}
+  .form-header h1{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:16px}
+  .form-header p{color:var(--ink-soft);max-width:48ch;margin:0 auto}
+
+  /* progress indicator */
+  .progress{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    margin-bottom:40px;
+  }
+  .progress-step{
+    width:10px;height:10px;
+    border-radius:50%;
+    background:var(--sand-deep);
+    transition:.4s;
+  }
+  .progress-step.active{
+    background:var(--gold);
+    transform:scale(1.2);
+  }
+  .progress-step.done{
+    background:var(--sage-deep);
+  }
+  .progress-line{
+    width:40px;height:1px;
+    background:var(--line);
+  }
+
+  /* form styling */
+  .form-step{
+    display:none;
+    animation:fadeIn .4s ease;
+  }
+  .form-step.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+  .form-group{margin-bottom:28px}
+  .form-group label{
+    display:block;
+    font-size:.78rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink);
+    margin-bottom:10px;
+    font-weight:400;
+  }
+  .form-group input,
+  .form-group textarea{
+    width:100%;
+    padding:16px 20px;
+    font-family:var(--body);
+    font-size:1rem;
+    font-weight:300;
+    color:var(--ink);
+    background:var(--paper-warm);
+    border:1px solid var(--line);
+    border-radius:12px;
+    transition:.3s;
+    outline:none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus{
+    border-color:var(--taupe);
+    box-shadow:0 0 0 3px rgba(110,94,76,.1);
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder{
+    color:var(--ink-soft);
+    opacity:.5;
+  }
+  .form-group textarea{
+    min-height:120px;
+    resize:vertical;
+    line-height:1.6;
+  }
+  .form-group .hint{
+    display:block;
+    font-size:.88rem;
+    color:var(--ink-soft);
+    margin-top:8px;
+    font-style:italic;
+    opacity:.8;
+  }
+
+  /* question card styling */
+  .question-card{
+    background:var(--paper-warm);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:32px;
+    margin-bottom:24px;
+  }
+  .question-card .q-num{
+    font-family:var(--disp);
+    font-style:italic;
+    font-size:1.1rem;
+    color:var(--gold);
+    margin-bottom:12px;
+  }
+  .question-card .q-text{
+    font-family:var(--disp);
+    font-size:1.2rem;
+    color:var(--ink);
+    line-height:1.4;
+    margin-bottom:8px;
+  }
+  .question-card .q-hint{
+    font-size:.9rem;
+    color:var(--ink-soft);
+    font-style:italic;
+    margin-bottom:18px;
+  }
+  .question-card textarea{
+    background:var(--paper);
+  }
+
+  /* buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+    font-family:var(--body);font-weight:400;letter-spacing:.13em;text-transform:uppercase;font-size:.78rem;
+    padding:16px 36px;border-radius:40px;cursor:pointer;text-decoration:none;border:1px solid var(--taupe);
+    background:var(--taupe);color:var(--paper-warm);transition:.4s cubic-bezier(.2,.7,.3,1);
+  }
+  .btn:hover{background:var(--ink);border-color:var(--ink);transform:translateY(-2px)}
+  .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper-warm)}
+
+  .form-nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:36px;
+    gap:16px;
+  }
+  .form-nav .btn{flex:1;max-width:200px}
+  .form-nav .spacer{flex:1;max-width:200px}
+
+  /* loading state */
+  .btn.loading{
+    position:relative;
+    color:transparent;
+  }
+  .btn.loading::after{
+    content:"";
+    position:absolute;
+    width:20px;height:20px;
+    border:2px solid var(--paper-warm);
+    border-top-color:transparent;
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* footer */
+  footer{
+    text-align:center;
+    padding:30px;
+    color:var(--ink-soft);
+    font-size:.85rem;
+    border-top:1px solid var(--line);
+  }
+  footer a{color:var(--taupe);text-decoration:none}
+  footer a:hover{color:var(--gold)}
+
+  /* responsive */
+  @media(max-width:600px){
+    header{padding:20px}
+    .form-header h1{font-size:1.6rem}
+    .question-card{padding:24px 20px}
+    .form-nav{flex-direction:column}
+    .form-nav .btn,.form-nav .spacer{max-width:100%;width:100%}
+    .form-nav .spacer{display:none}
+  }
+</style>
+</head>
+<body class="lang-de">
+
+<header>
+  <a href="index.html" class="logo">holistic <span>alva</span></a>
+  <div class="nav-right">
+    <a href="index.html" class="back-link">
+      <span class="de">Zurück</span>
+      <span class="en">Back</span>
+    </a>
+    <div class="langtoggle">
+      <button id="de-btn" class="active" onclick="setLang('de')">DE</button>
+      <button id="en-btn" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="form-container">
+    <div class="form-header">
+      <p class="eyebrow">
+        <span class="de">Dein erster Schritt</span>
+        <span class="en">Your first step</span>
+      </p>
+      <h1>
+        <span class="de">Lass uns <em>kennenlernen</em></span>
+        <span class="en">Let's <em>connect</em></span>
+      </h1>
+      <p>
+        <span class="de">Bevor wir uns treffen, würde ich dich gern ein wenig besser verstehen. Beantworte diese Fragen ehrlich und aus dem Herzen.</span>
+        <span class="en">Before we meet, I'd love to understand you a little better. Please answer these questions honestly and from the heart.</span>
+      </p>
+    </div>
+
+    <div class="progress">
+      <div class="progress-step active" data-step="1"></div>
+      <div class="progress-line"></div>
+      <div class="progress-step" data-step="2"></div>
+    </div>
+
+    <form id="booking-form" novalidate>
+      <!-- Step 1: Name and Email -->
+      <div class="form-step active" data-step="1">
+        <div class="form-group">
+          <label for="name">
+            <span class="de">Dein Name</span>
+            <span class="en">Your Name</span>
+          </label>
+          <input type="text" id="name" name="name" required
+            data-placeholder-de="Wie darf ich dich nennen?"
+            data-placeholder-en="What should I call you?">
+        </div>
+
+        <div class="form-group">
+          <label for="email">
+            <span class="de">E-Mail</span>
+            <span class="en">Email</span>
+          </label>
+          <input type="email" id="email" name="email" required
+            data-placeholder-de="Deine E-Mail-Adresse"
+            data-placeholder-en="Your email address">
+        </div>
+
+        <div class="form-nav">
+          <div class="spacer"></div>
+          <button type="button" class="btn" onclick="nextStep()">
+            <span class="de">Weiter</span>
+            <span class="en">Continue</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Reflection Questions -->
+      <div class="form-step" data-step="2">
+        <div class="question-card">
+          <div class="q-num">01</div>
+          <div class="q-text">
+            <span class="de">Wo stehst du gerade in deinem Leben und was hat dich genau jetzt hierhergeführt?</span>
+            <span class="en">Where are you in your life right now and what brought you here, exactly now?</span>
+          </div>
+          <div class="q-hint">
+            <span class="de">Beschreib gern ehrlich, was sich gerade schwer, leer oder festgefahren anfühlt.</span>
+            <span class="en">Feel free to share honestly what feels heavy, empty or stuck at the moment.</span>
+          </div>
+          <textarea id="q1" name="question1" required
+            data-placeholder-de="Nimm dir Zeit, ehrlich zu antworten..."
+            data-placeholder-en="Take your time to answer honestly..."></textarea>
+        </div>
+
+        <div class="question-card">
+          <div class="q-num">02</div>
+          <div class="q-text">
+            <span class="de">Wenn sich in den nächsten Monaten wirklich etwas Tiefes in dir verändern dürfte — wie würde sich dein Leben dann anfühlen?</span>
+            <span class="en">If something deep within you were truly allowed to shift over the coming months — how would your life feel then?</span>
+          </div>
+          <div class="q-hint">
+            <span class="de">Was sehnst du dir innerlich am meisten herbei?</span>
+            <span class="en">What do you long for most, deep inside?</span>
+          </div>
+          <textarea id="q2" name="question2" required
+            data-placeholder-de="Stell dir vor, wie es sich anfühlen würde..."
+            data-placeholder-en="Imagine how it would feel..."></textarea>
+        </div>
+
+        <div class="question-card">
+          <div class="q-num">03</div>
+          <div class="q-text">
+            <span class="de">Wie bereit fühlst du dich, diesen Weg jetzt wirklich zu gehen und dich selbst nicht länger zu verlassen?</span>
+            <span class="en">How ready do you feel to truly walk this path now and to stop abandoning yourself?</span>
+          </div>
+          <div class="q-hint">
+            <span class="de">Was hält dich vielleicht noch zurück?</span>
+            <span class="en">Is there anything still holding you back?</span>
+          </div>
+          <textarea id="q3" name="question3" required
+            data-placeholder-de="Sei ehrlich mit dir selbst..."
+            data-placeholder-en="Be honest with yourself..."></textarea>
+        </div>
+
+        <div class="form-nav">
+          <button type="button" class="btn ghost" onclick="prevStep()">
+            <span class="de">Zurück</span>
+            <span class="en">Back</span>
+          </button>
+          <button type="submit" class="btn" id="submit-btn">
+            <span class="de">Termin wählen</span>
+            <span class="en">Choose a time</span>
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</main>
+
+<footer>
+  <span class="de">&copy; 2025 holistic alva. Alle Rechte vorbehalten.</span>
+  <span class="en">&copy; 2025 holistic alva. All rights reserved.</span>
+</footer>
+
+<script>
+// ============================================================================
+// API Configuration - Credentials stored securely in Vercel environment
+// Form submissions go through /api/submit serverless function
+// ============================================================================
+const CALENDLY_URL = 'https://calendly.com/madlenhuemer/erstgespraech';
+// ============================================================================
+
+let currentStep = 1;
+const totalSteps = 2;
+let currentLang = 'de';
+
+// Language handling
+function setLang(lang) {
+  currentLang = lang;
+  document.body.className = 'lang-' + lang;
+  document.getElementById('de-btn').classList.toggle('active', lang === 'de');
+  document.getElementById('en-btn').classList.toggle('active', lang === 'en');
+  localStorage.setItem('lang', lang);
+  updatePlaceholders();
+}
+
+function updatePlaceholders() {
+  document.querySelectorAll('[data-placeholder-de]').forEach(el => {
+    el.placeholder = el.getAttribute('data-placeholder-' + currentLang);
+  });
+}
+
+// Check for saved language preference or from main site
+function initLang() {
+  const saved = localStorage.getItem('lang');
+  if (saved) {
+    setLang(saved);
+  } else {
+    setLang('de');
+  }
+}
+
+// Form step navigation
+function nextStep() {
+  if (!validateStep(currentStep)) return;
+
+  if (currentStep < totalSteps) {
+    document.querySelector(`.form-step[data-step="${currentStep}"]`).classList.remove('active');
+    document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.remove('active');
+    document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.add('done');
+
+    currentStep++;
+
+    document.querySelector(`.form-step[data-step="${currentStep}"]`).classList.add('active');
+    document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.add('active');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function prevStep() {
+  if (currentStep > 1) {
+    document.querySelector(`.form-step[data-step="${currentStep}"]`).classList.remove('active');
+    document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.remove('active');
+
+    currentStep--;
+
+    document.querySelector(`.form-step[data-step="${currentStep}"]`).classList.add('active');
+    document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.remove('done');
+    document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.add('active');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function validateStep(step) {
+  const stepEl = document.querySelector(`.form-step[data-step="${step}"]`);
+  const inputs = stepEl.querySelectorAll('input[required], textarea[required]');
+  let valid = true;
+
+  inputs.forEach(input => {
+    if (!input.value.trim()) {
+      input.style.borderColor = '#c9a87c';
+      valid = false;
+    } else {
+      input.style.borderColor = '';
+    }
+
+    // Email validation
+    if (input.type === 'email' && input.value) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(input.value)) {
+        input.style.borderColor = '#c9a87c';
+        valid = false;
+      }
+    }
+  });
+
+  return valid;
+}
+
+// Form submission
+document.getElementById('booking-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  if (!validateStep(2)) return;
+
+  const submitBtn = document.getElementById('submit-btn');
+  submitBtn.classList.add('loading');
+  submitBtn.disabled = true;
+
+  const formData = {
+    name: document.getElementById('name').value,
+    email: document.getElementById('email').value,
+    question1: document.getElementById('q1').value,
+    question2: document.getElementById('q2').value,
+    question3: document.getElementById('q3').value,
+    language: currentLang,
+    submitted_at: new Date().toISOString()
+  };
+
+  try {
+    // Submit to our secure API proxy (keeps API key server-side)
+    const response = await fetch('/api/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(formData)
+    });
+
+    const result = await response.json();
+
+    // Redirect to Calendly
+    window.location.href = result.redirect || CALENDLY_URL;
+
+  } catch (error) {
+    console.error('Submission error:', error);
+    // Still redirect to Calendly even on error
+    window.location.href = CALENDLY_URL;
+  }
+});
+
+// Initialize
+initLang();
+</script>
+
+</body>
+</html>

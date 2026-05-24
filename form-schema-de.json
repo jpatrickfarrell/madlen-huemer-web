@@ -1,0 +1,78 @@
+{
+  "steps": [
+    {
+      "id": "step-1",
+      "title": "Kontaktdaten",
+      "fields": [
+        {
+          "id": "name",
+          "type": "text",
+          "label": "Dein Name",
+          "name": "name",
+          "required": true,
+          "map_to_lead": "first_name"
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "E-Mail",
+          "name": "email",
+          "required": true,
+          "map_to_lead": "email"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "Reflexionsfragen",
+      "fields": [
+        {
+          "id": "question1",
+          "type": "textarea",
+          "label": "Wo stehst du gerade in deinem Leben und was hat dich genau jetzt hierhergeführt?",
+          "name": "question1",
+          "required": true,
+          "rows": 5,
+          "placeholder": "Beschreib gern ehrlich, was sich gerade schwer, leer oder festgefahren anfühlt."
+        },
+        {
+          "id": "question2",
+          "type": "textarea",
+          "label": "Wenn sich in den nächsten Monaten wirklich etwas Tiefes in dir verändern dürfte — wie würde sich dein Leben dann anfühlen?",
+          "name": "question2",
+          "required": true,
+          "rows": 5,
+          "placeholder": "Was sehnst du dir innerlich am meisten herbei?"
+        },
+        {
+          "id": "question3",
+          "type": "textarea",
+          "label": "Wie bereit fühlst du dich, diesen Weg jetzt wirklich zu gehen und dich selbst nicht länger zu verlassen?",
+          "name": "question3",
+          "required": true,
+          "rows": 5,
+          "placeholder": "Was hält dich vielleicht noch zurück?"
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "Metadata",
+      "fields": [
+        {
+          "id": "language",
+          "type": "hidden",
+          "label": "Language",
+          "name": "language",
+          "default_value": "de"
+        },
+        {
+          "id": "submitted_at",
+          "type": "hidden",
+          "label": "Submitted At",
+          "name": "submitted_at"
+        }
+      ]
+    }
+  ]
+}

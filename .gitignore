@@ -11,5 +11,10 @@ Thumbs.db
 # Vercel
 .vercel
 
+# Environment variables (NEVER commit)
+.env
+.env.local
+.env*.local
+
 # Node (if added later)
 node_modules/

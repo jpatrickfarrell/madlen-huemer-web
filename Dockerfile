@@ -2,6 +2,7 @@ FROM nginx:alpine
 
 # Copy static files
 COPY index.html /usr/share/nginx/html/
+COPY book.html /usr/share/nginx/html/
 COPY public/ /usr/share/nginx/html/public/
 
 # Copy custom nginx config

@@ -1,0 +1,78 @@
+{
+  "steps": [
+    {
+      "id": "step-1",
+      "title": "Contact Information",
+      "fields": [
+        {
+          "id": "name",
+          "type": "text",
+          "label": "Your Name",
+          "name": "name",
+          "required": true,
+          "map_to_lead": "first_name"
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true,
+          "map_to_lead": "email"
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "Reflection Questions",
+      "fields": [
+        {
+          "id": "question1",
+          "type": "textarea",
+          "label": "Where are you in your life right now and what brought you here, exactly now?",
+          "name": "question1",
+          "required": true,
+          "rows": 5,
+          "placeholder": "Feel free to share honestly what feels heavy, empty or stuck at the moment."
+        },
+        {
+          "id": "question2",
+          "type": "textarea",
+          "label": "If something deep within you were truly allowed to shift over the coming months — how would your life feel then?",
+          "name": "question2",
+          "required": true,
+          "rows": 5,
+          "placeholder": "What do you long for most, deep inside?"
+        },
+        {
+          "id": "question3",
+          "type": "textarea",
+          "label": "How ready do you feel to truly walk this path now and to stop abandoning yourself?",
+          "name": "question3",
+          "required": true,
+          "rows": 5,
+          "placeholder": "Is there anything still holding you back?"
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "Metadata",
+      "fields": [
+        {
+          "id": "language",
+          "type": "hidden",
+          "label": "Language",
+          "name": "language",
+          "default_value": "en"
+        },
+        {
+          "id": "submitted_at",
+          "type": "hidden",
+          "label": "Submitted At",
+          "name": "submitted_at"
+        }
+      ]
+    }
+  ]
+}
